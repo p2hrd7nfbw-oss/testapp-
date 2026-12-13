@@ -64,6 +64,13 @@ section.alt{background:var(--bg2)}
 .final .cta{justify-content:center}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:14px}
 code{background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:14px;color:var(--text)}
+.log{max-width:860px}
+.log details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 22px;margin-bottom:12px}
+.log summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:18px;list-style:none;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.log summary::-webkit-details-marker{display:none}
+.log summary span{color:var(--acc);font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.log ul{margin:0 0 14px;padding-left:20px;color:var(--mute)}.log li{margin:6px 0}.log li b{color:var(--text)}
+.new{display:inline-block;background:var(--acc);color:#1b1402;font-size:11px;font-weight:800;letter-spacing:.08em;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
 @media (max-width:900px){
  .hero .wrap,.split,.safe{grid-template-columns:minmax(0,1fr)}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -81,7 +88,7 @@ code{background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:2
 <body>
 <nav><div class="wrap">
  <b>All-in-One Seestar</b>
- <a class="hide" href="#features">Features</a><a class="hide" href="#night">A night with it</a><a class="hide" href="#atlas">Atlas &amp; mosaics</a><a class="hide" href="#claude">Claude</a><a class="hide" href="#start">What it runs on</a>
+ <a class="hide" href="#features">Features</a><a class="hide" href="#night">A night with it</a><a class="hide" href="#horizon">Your horizon</a><a class="hide" href="#atlas">Atlas &amp; mosaics</a><a class="hide" href="#changelog">Change log</a><a class="hide" href="#claude">Claude</a><a class="hide" href="#start">What it runs on</a>
  <a class="btn" href="#features">See the features</a>
 </div></nav>
 
@@ -113,11 +120,11 @@ code{background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:2
   <div class="card"><div class="tag">Plan</div><h3>Tonight's best targets</h3><p>Ranks about 3,900 galaxies, clusters and nebulae by how high they climb from your exact location tonight, and tells you which ones to shoot first.</p></div>
   <div class="card"><div class="tag">Plan</div><h3>Interactive sky map</h3><p>Browse the sky with filters for brightness, size and object type. Star your favorites, right-click to slew anywhere, and save the map tiles to your PC so it works with no internet.</p></div>
   <div class="card"><div class="tag">Plan</div><h3>Dome and panorama</h3><p>See what is overhead right now by real altitude and compass direction. Scrub the time slider to watch the night unfold, with an optional RA / Dec grid and the celestial equator.</p></div>
-  <div class="card"><div class="tag">Plan</div><h3>Your own horizon</h3><p>Trees and rooftops block more sky than any app knows. Trace your skyline by hand, or let the app photograph it and find the roofline automatically. Blocked targets drop out of the list.</p></div>
+  <div class="card"><div class="tag">Plan</div><h3>Your own horizon <span class="new">NEW</span></h3><p>Trees and rooftops block more sky than any app knows. Trace your skyline by hand, let the app photograph it, or paint over the fence, house and trees on one stitched picture of your whole sky. Blocked targets drop out of the list.</p></div>
   <div class="card"><div class="tag">Shoot</div><h3>Capture and playlists</h3><p>Real 16-bit FITS frames with exposure, gain and filter control. Line up a playlist of targets and let it run, with a clear log of what it finished and what it skipped.</p></div>
   <div class="card"><div class="tag">Shoot</div><h3>Plate-solve centering</h3><p>After every slew the app solves where the scope is really pointing and nudges it onto the target, before the first exposure starts.</p></div>
-  <div class="card"><div class="tag">Shoot</div><h3>Autofocus</h3><p>Sweeps the focuser, measures star sharpness at every stop and drops the lens on the sweet spot. Remembers where it started so you can go back.</p></div>
-  <div class="card"><div class="tag">Shoot</div><h3>Live view</h3><p>A quick look at what the scope sees right now, in its own pop-out window, without saving a thing.</p></div>
+  <div class="card"><div class="tag">Shoot</div><h3>Autofocus <span class="new">NEW</span></h3><p>Sweeps the focuser, measures star sharpness at every stop and drops the lens on the sweet spot. A wide first search finds focus even when it starts far off, and the app remembers where it began so you can go back.</p></div>
+  <div class="card"><div class="tag">Shoot</div><h3>Dew heater switch <span class="new">NEW</span></h3><p>The scope's own dew heater gets On and Off buttons in the Telescope panel, with a line that reads the state back from the scope. It also shows up in the Devices window.</p></div><div class="card"><div class="tag">Shoot</div><h3>Live view</h3><p>A quick look at what the scope sees right now, in its own pop-out window, without saving a thing.</p></div>
   <div class="card"><div class="tag">Shoot</div><h3>Weather, built in</h3><p>Hourly cloud, wind and gust charts with plain good / fair / poor verdicts, plus a live infrared cloud map and a forecast cloud layer.</p></div>
   <div class="card"><div class="tag">Check</div><h3>Every frame rated</h3><p>Each light frame is counted and measured for stars, sharpness, background and trailing, then given 1 to 5 stars with the reason. Clouds, dew, soft focus and wind trails are caught for you.</p></div>
   <div class="card"><div class="tag">Check</div><h3>Auto-reject, nothing deleted</h3><p>Optionally move the weak frames aside as they arrive. They go to a rejected folder and can be restored with one click.</p></div>
@@ -168,6 +175,29 @@ code{background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:2
  <figure class="shot"><img src="img/skyview.jpg" alt="The sky view dome with compass directions, azimuth lines, RA and Dec grid and tonight's targets" width="1144" height="688"><figcaption>The sky view dome with the RA / Dec grid on (simulator data).</figcaption></figure>
 </div></section>
 
+<section id="horizon"><div class="wrap">
+ <div class="eyebrow">Your horizon <span class="new">NEW</span></div>
+ <h2>Photograph your sky once. Paint what blocks it.</h2>
+ <p class="sub">The telescope circles the sky in rings, taking wide pictures from low to high. The app stitches them into one picture of everything around you, corrects for the tilt of an equatorial mount, and lets you draw on it.</p>
+ <div class="art"><svg viewBox="0 0 800 260" role="img" aria-label="Sketch of a flat sky picture with a painted skyline of a house, fence and trees">
+ <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a45"/><stop offset="1" stop-color="#3a4a66"/></linearGradient></defs>
+ <rect width="800" height="260" rx="8" fill="url(#sk)"/>
+ <g stroke="#22304a" stroke-width="1"><path d="M0 70H800M0 140H800M0 210H800M100 0V260M200 0V260M300 0V260M400 0V260M500 0V260M600 0V260M700 0V260"/></g>
+ <path d="M0 260V190L30 190 60 170 90 175 120 150 150 120 190 105 230 100 270 120 300 150 320 185 360 190 380 165 400 150 420 175 450 190 500 188 540 160 560 120 580 150 600 185 650 190 700 170 730 150 760 175 800 185V260Z" fill="#e3b341" fill-opacity=".55" stroke="#e3b341" stroke-width="2"/>
+ <g fill="#e8eef7" font-size="13" font-family="Segoe UI,sans-serif"><text x="8" y="246">N</text><text x="198" y="246">E</text><text x="398" y="246">S</text><text x="598" y="246">W</text></g>
+ <text x="12" y="22" fill="#9fb0c6" font-size="13" font-family="Segoe UI,sans-serif">Painted area becomes your horizon line</text>
+</svg></div>
+ <div class="split" style="margin-top:44px">
+  <ul class="list" style="margin:0">
+   <li><b>Paint the obstructions.</b> Brush over the fence, house and trees. Erase, change brush size and zoom in to get the edges right.</li>
+   <li><b>One click to save.</b> The highest painted point in each slice of compass becomes your horizon line.</li>
+   <li><b>It flows everywhere.</b> The Sky view shades it, and targets behind the trees are flagged and dropped from tonight's list.</li>
+   <li><b>Your painting is kept</b> on your PC and comes back when you reopen the tool.</li>
+  </ul>
+  <p class="sub" style="margin:0">Behind the sketch: the real tool works on a flat picture stitched from your own scope's horizon scan, so the shapes you paint are the shapes of your own yard.</p>
+ </div>
+</div></section>
+
 <section id="atlas"><div class="wrap split flip">
  <figure class="shot"><img src="img/atlas-screen.png" alt="The Atlas tab showing a stitched sky map of the Jellyfish Nebula region with a selected export area" width="1125" height="675"><figcaption>The Atlas tab, with the Jellyfish strip stitched into one map and an export area selected.</figcaption></figure>
  <div>
@@ -176,7 +206,7 @@ code{background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:2
   <p class="sub" style="margin-bottom:8px">Every stack you save is plate solved and blended into a single map of your sky, in the right place, at the right scale. That is the screen you see here.</p>
   <ul class="list">
    <li><b>Sky atlas.</b> Stacks are matched for brightness and colour, feathered at the edges and stitched into tiles you can pan around.</li>
-   <li><b>Mosaic planner.</b> Choose a target and an area, and it lays out overlapping panels, numbers them and queues them as a playlist in the shortest order.</li>
+   <li><b>Mosaic planner.</b> Choose a target and an area, and it lays out overlapping panels (40 percent overlap by default, to keep brightness gradients out of the join), numbers them and queues them as a playlist in the shortest order.</li>
    <li><b>Auto mode</b> grows a mosaic outward from the centre for as many hours or panels as you give it.</li>
    <li><b>Strip mode</b> shoots a line of panels between two spots you click on the map.</li>
    <li><b>Drag the whole plan</b> on the map before you commit to it.</li>
@@ -237,7 +267,20 @@ code{background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:2
  </div>
 </div></section>
 
-<section id="start"><div class="wrap">
+<section id="changelog"><div class="wrap log">
+ <div class="eyebrow">Change log</div>
+ <h2>What changed, newest first.</h2>
+ <p class="sub">A short version of the project's change log, grouped by theme. The full log keeps every version and every fix.</p>
+<details open><summary>Versions 92 to 102 <span>Latest</span></summary><ul><li><b>Dew heater.</b> On and Off buttons for the scope's own heater in the Telescope panel, with a state line and an entry in the Devices window. The app asks the scope which devices it offers each time it connects.</li><li><b>Paint your horizon</b> on a stitched picture of your whole sky, then save it as your horizon line.</li><li><b>Horizon scans reach higher</b>, so a ring at 68 degrees or more now takes its pictures.</li><li><b>Mosaic overlap</b> now starts at 40 percent.</li><li><b>Atlas stack list</b> is a short, resizable scroll box instead of as tall as the list.</li></ul></details>
+<details><summary>Versions 87 to 91 <span>Recent</span></summary><ul><li><b>Wider autofocus search</b> finds focus even when the lens starts far from it.</li><li><b>Dome and panorama</b> got azimuth lines every 15 degrees, compass names with degrees and an RA / Dec grid that follows the map.</li><li><b>Frame rating</b> sees thin cloud, with no ceiling on counted stars.</li><li><b>Documentation:</b> every function in the code now explains itself in plain language.</li></ul></details>
+<details><summary>Versions 80 to 86 <span>Recent</span></summary><ul><li><b>Sky map tiles</b> can be saved on the PC so the map works offline.</li><li><b>Export</b> any part of the Atlas as JPEG, PNG or FITS.</li><li><b>Automatic skyline</b> found from the app's own horizon photos.</li><li><b>Restart button</b> and a launcher so Claude can start, stop and restart the app.</li><li><b>Atlas colours</b> no longer wash out busy fields like Orion.</li></ul></details>
+<details><summary>Versions 74 to 79 <span>Recent</span></summary><ul><li><b>Strip mosaic</b> (a line of panels between two points) and <b>Auto mosaic</b> (grows outward from the centre).</li><li><b>Drag the mosaic plan</b> on the Atlas before committing.</li><li><b>The playlist reports</b> what it did and what it skipped.</li><li><b>Star trails</b> now lower a frame's rating, and the Atlas stitches all panels at once without orange sky glow.</li></ul></details>
+<details><summary>Versions 66 to 73 <span>Earlier</span></summary><ul><li><b>Sky atlas</b> and <b>mosaic planner</b> arrive, plus a library browser and image quality rating.</li><li><b>Bridge to Claude Desktop</b>: ask about the night and give instructions in plain words, with pictures in the answers.</li><li><b>Live updates</b> and a bigger catalog with object categories.</li></ul></details>
+<details><summary>Versions 46 to 65 <span>Earlier</span></summary><ul><li><b>Tabbed, draggable layout</b> and panel resizing.</li><li><b>Live stacking</b> with dark and flat calibration, mount mode and a live feed.</li><li><b>Weather cloud map</b>, focuser connections and a sturdier connection to the scope.</li></ul></details>
+ <p class="note">Version numbers start at 46; earlier history was not recorded.</p>
+</div></section>
+
+<section id="start" class="alt"><div class="wrap">
  <div class="eyebrow">Under the hood</div>
  <h2>What it runs on.</h2>
  <p class="sub">Small, local and built around the Seestar S50 Pro.</p>
