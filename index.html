@@ -24,6 +24,11 @@ nav a:hover{color:var(--text)}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--blue);background:rgba(108,182,255,.08)}
 nav .btn{padding:9px 18px;min-height:44px;color:#1b1402}
+.zoomgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-top:20px}
+.zoomcard{display:block;background:#12151b;border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--text);transition:transform .15s ease,border-color .15s ease}
+.zoomcard:hover{transform:translateY(-3px);border-color:var(--blue)}
+.zoomcard img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#000}
+.zoomcard span{display:block;padding:10px 12px;font-size:.9rem}
 .hero{padding:84px 0 64px;background:radial-gradient(1000px 520px at 78% 0%,rgba(108,182,255,.16),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(227,179,65,.08),transparent 60%)}
 .hero .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:center}
 .eyebrow{color:var(--acc);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
@@ -145,7 +150,15 @@ code{background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:2
   <figure class="shot"><img src="img/calibration.jpg" alt="The calibration library showing darks, bias and flats matched to light frames" width="320" height="616"><figcaption>Your lights checked against the calibration library.</figcaption></figure>
  </div>
  <figure class="shot" style="margin-top:32px"><img src="img/atlas-jellyfish.jpg" alt="A wide atlas export around the Jellyfish Nebula and the cluster M35" width="1800" height="750"><figcaption>The Jellyfish Nebula (IC 443) and M35, from a six-panel strip, exported from the Atlas at full resolution.</figcaption></figure>
- <p style="margin-top:28px"><a class="btn" href="zoom/">Explore a full-resolution Atlas mosaic, zoomed in &rarr;</a></p>
+ <div class="eyebrow" style="margin-top:36px">Zoom into the atlas</div>
+ <p class="sub">Full-resolution, pannable deep-zoom views of everything in the atlas so far. Pinch or scroll in close &mdash; every tile is full resolution.</p>
+ <div class="zoomgrid">
+  <a class="zoomcard" href="zoom/"><img src="zoom/m45_files/8/0_0.jpg" alt="The Pleiades, deep zoom"><span>M45 &mdash; The Pleiades</span></a>
+  <a class="zoomcard" href="zoom/orion.html"><img src="zoom/orion/orion_files/8/0_0.jpg" alt="The Orion region, deep zoom"><span>Orion</span></a>
+  <a class="zoomcard" href="zoom/beehive.html"><img src="zoom/beehive/beehive_files/8/0_0.jpg" alt="The Beehive Cluster, deep zoom"><span>Beehive Cluster</span></a>
+  <a class="zoomcard" href="zoom/m81m82.html"><img src="zoom/m81m82/m81m82_files/8/0_0.jpg" alt="M81 and M82, deep zoom"><span>M81 &amp; M82</span></a>
+  <a class="zoomcard" href="zoom/jellyfish.html"><img src="zoom/jellyfish/jellyfish_files/8/0_0.jpg" alt="The Jellyfish Nebula and M35, deep zoom"><span>Jellyfish Nebula &amp; M35</span></a>
+ </div>
 </div></section>
 
 <section id="night"><div class="wrap">
