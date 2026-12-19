@@ -14,19 +14,53 @@
     border-radius:6px;padding:8px 14px;text-decoration:none;font-size:.9rem;
   }
   #back:hover{background:rgba(255,255,255,.16)}
+  #labels-btn{
+    position:fixed;top:16px;left:150px;z-index:5;
+    background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);
+    border-radius:6px;padding:8px 14px;font-size:.9rem;cursor:pointer;
+  }
+  #labels-btn:hover{background:rgba(255,255,255,.16)}
+  .sky-label{position:relative;pointer-events:none}
+  .sky-label .dot{width:8px;height:8px;border-radius:50%;background:#58a6ff;
+    box-shadow:0 0 5px #58a6ff;position:absolute;left:-4px;top:-4px}
+  .sky-label .txt{position:absolute;left:8px;top:-9px;white-space:nowrap;font-size:12px;
+    color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;background:rgba(0,0,0,.4);
+    padding:1px 6px;border-radius:3px}
 </style>
 </head>
 <body>
 <a id="back" href="../index.html#gallery">&larr; Back to the site</a>
+<button id="labels-btn">Show labels</button>
 <div id="v"></div>
 <script src="osd/openseadragon.min.js"></script>
 <script>
-  OpenSeadragon({
+  var viewer = OpenSeadragon({
     id: "v",
     prefixUrl: "osd/images/",
     tileSources: "beehive/beehive.dzi",
     showNavigator: true
   });
+
+  const OBJECTS = [{"name": "Beehive Cluster", "px": 3125, "py": 3053}];
+  let labelsOn = false, overlayEls = [];
+  function showLabels() {
+    OBJECTS.forEach(o => {
+      const el = document.createElement("div");
+      el.className = "sky-label";
+      el.innerHTML = '<div class="dot"></div><div class="txt">' + o.name + '</div>';
+      viewer.addOverlay(el, viewer.viewport.imageToViewportCoordinates(new OpenSeadragon.Point(o.px, o.py)));
+      overlayEls.push(el);
+    });
+  }
+  function hideLabels() {
+    overlayEls.forEach(el => viewer.removeOverlay(el));
+    overlayEls = [];
+  }
+  document.getElementById("labels-btn").onclick = () => {
+    labelsOn = !labelsOn;
+    if (labelsOn) { showLabels(); document.getElementById("labels-btn").textContent = "Hide labels"; }
+    else { hideLabels(); document.getElementById("labels-btn").textContent = "Show labels"; }
+  };
 </script>
 </body>
 </html>
